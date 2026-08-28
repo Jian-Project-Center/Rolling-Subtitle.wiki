@@ -19,15 +19,14 @@
 ## 上传到 GitHub / Gitee Wiki
 
 ```bash
-# 1. 克隆 Wiki 仓库（需已配置访问权限）
-git clone https://github.com/Jian11323/Rolling-Subtitle.wiki.git
-git clone https://gitee.com/jian0786/Rolling-Subtitle.wiki.git
-
-# 2. 复制本目录下所有 .md 文件到克隆目录
-# 3. 分别提交并推送
+# GitHub Wiki
+cd wiki
 git add .
-git commit -m "docs(wiki): 同步 2.7.0 使用说明书"
+git commit -m "docs(wiki): 同步 2.8.4 使用说明书"
 git push origin master
+
+# Gitee Wiki（另克隆 Rolling-Subtitle.wiki 到 wiki-gitee）
+# 复制全部 .md 后同样 commit / push
 ```
 
 也可在网页端 **Wiki → New Page** 逐页粘贴各 `.md` 文件内容。

@@ -1,7 +1,7 @@
-# 地震预警及情报实况栏 · 使用说明书
+# 地震情报实况栏 · 使用说明书
 
 > [!NOTE]
-> **当前版本：2.7.0**。主数据源支持 Fan Studio / 无界科技 / 官方+Wolfx 三选一；新增多项国际与烈度数据源。
+> **当前版本：2.8.4**。主数据源支持 Fan Studio / WeJet / Jian Project 三选一（默认 Jian Project）；辅助源可并行启用；支持安装包与便携版下载。
 
 > [!WARNING]
 > 软件目前仍处于测试阶段，无法保证软件稳定性。
@@ -11,7 +11,7 @@
 
 ## 简介
 
-地震预警及情报实况栏（Rolling Subtitle）是一款 Windows 桌面端滚动字幕工具：通过 WebSocket / HTTP 聚合多个数据源，在屏幕上实时展示地震预警、速报、海啸、火山及气象等信息，并可选音效 / TTS / 系统通知反馈。程序基于 **PyQt5**，提供流畅滚动动画与丰富自定义选项。
+地震情报实况栏（Rolling Subtitle）是一款 Windows 桌面端滚动字幕工具：通过 WebSocket / HTTP 聚合多个数据源，在屏幕上实时展示地震预警、速报、海啸、火山及气象等信息，并可选音效 / TTS / 系统通知反馈。程序基于 **PyQt5**。
 
 **主要用途：**
 
@@ -21,15 +21,27 @@
 - 可选：非预警时滚动显示自定义文本
 - 打包版支持自动检查与安装更新
 
+## 下载
+
+| 类型 | 地址 |
+|------|------|
+| 介绍页 | [sismotide.top/rolling-subtitle](https://sismotide.top/rolling-subtitle) |
+| 安装包 | [Setup_Rolling_Subtitle.exe](https://sismotide.top/rolling-update/Setup_Rolling_Subtitle.exe) |
+| 便携版 | [Rolling_Subtitle_Portable_v2.8.4.zip](https://sismotide.top/rolling-update/Rolling_Subtitle_Portable_v2.8.4.zip) |
+| GitHub Release | [v2.8.4](https://github.com/Jian11323/Rolling-Subtitle/releases/tag/v2.8.4) |
+| Gitee Release | [v2.8.4](https://gitee.com/jian0786/Rolling-Subtitle/releases/tag/v2.8.4) |
+
+安装后程序名为 **地震情报实况栏**；英文安装目录仍为 `Rolling Subtitle`。
+
 ## 文档导航
 
 | 章节 | 说明 |
 |------|------|
-| [主界面与基本操作](主界面与基本操作) | 窗口操作、右键菜单 |
+| [主界面与基本操作](主界面与基本操作) | 窗口操作、右键菜单、托盘 |
 | [显示内容说明](显示内容说明) | 信息类型与显示优先级 |
-| [设置 · 外观与显示](设置-外观与显示) | 字体、窗口、颜色、性能模式、过滤、自动更新等 |
+| [设置 · 外观与显示](设置-外观与显示) | 字体、窗口、颜色、性能四档、过滤、自动更新 |
 | [设置 · 音频与语音播报](设置-音频与语音播报) | 预设提示音、TTS、NHK/JMA 独立音效 |
-| [设置 · 数据源](设置-数据源) | Fan Studio / 无界科技 / 官方+Wolfx 三选一 |
+| [设置 · 数据源](设置-数据源) | Fan Studio / WeJet / Jian Project 三选一 + 辅助源 |
 | [设置 · 高级](设置-高级) | 地名处理、预警闪烁、日志、自定义数据源 |
 | [常见问题](常见问题) | FAQ |
 
@@ -39,12 +51,20 @@
 
 1. **外观与显示** — 界面样式、颜色、性能模式、消息过滤、非预警模式、自动更新
 2. **音频** — 预设提示音、TTS 语音播报、NHK/JMA 独立音效
-3. **数据源** — 主数据源提供者与各机构子源
+3. **数据源** — 主数据源提供者与各机构子源、辅助数据源
 4. **数据源状态** — 查看各源连接与解析状态
 5. **高级** — 地名处理、预警闪烁、日志、自定义数据源
 6. **关于** — 版本信息与开源声明
 
-修改后点击对应页面的 **保存** 按钮（也可用 **保存全部**）。多数选项保存后立即热重载生效；部分项详见各章节说明。
+修改后点击对应页面的 **保存**（也可用 **保存全部**）。多数选项保存后立即热重载；切换「非预警时显示」模式等少数项需重启，详见各章节。
+
+## 2.8.4 要点
+
+- 主源三选一：Fan Studio / WeJet / Jian Project（默认 Jian）
+- WeJet：WAuth 令牌首帧鉴权；CEA/CEA-PR 经国内站 `/ws/cea_all`（内置 App 鉴权）
+- Jian Project：含 KMA 韩国气象厅地震预警等子源
+- P2PQuake 地震情报与主源 JMA 情报互斥，避免重复
+- 副屏定位与 High DPI；性能模式为低 / 中 / 高 / 极致四档
 
 ## 相关链接
 
