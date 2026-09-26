@@ -1,7 +1,7 @@
 # 地震情报实况栏 · 使用说明书
 
 > [!NOTE]
-> **当前版本：2.8.4**。主数据源支持 Fan Studio / WeJet / Jian Project 三选一（默认 Jian Project）；辅助源可并行启用；支持安装包与便携版下载。
+> **当前版本：2.8.6**。主数据源支持 Fan Studio / WeJet / Jian Project 三选一（默认 Jian Project）；辅助源可并行启用；支持安装包与便携版下载。
 
 > [!WARNING]
 > 软件目前仍处于测试阶段，无法保证软件稳定性。
@@ -27,9 +27,9 @@
 |------|------|
 | 介绍页 | [sismotide.top/rolling-subtitle](https://sismotide.top/rolling-subtitle) |
 | 安装包 | [Setup_Rolling_Subtitle.exe](https://sismotide.top/rolling-update/Setup_Rolling_Subtitle.exe) |
-| 便携版 | [Rolling_Subtitle_Portable_v2.8.4.zip](https://sismotide.top/rolling-update/Rolling_Subtitle_Portable_v2.8.4.zip) |
-| GitHub Release | [v2.8.4](https://github.com/Jian11323/Rolling-Subtitle/releases/tag/v2.8.4) |
-| Gitee Release | [v2.8.4](https://gitee.com/jian0786/Rolling-Subtitle/releases/tag/v2.8.4) |
+| 便携版 | [Rolling_Subtitle_Portable_v2.8.6.zip](https://sismotide.top/rolling-update/Rolling_Subtitle_Portable_v2.8.6.zip) |
+| GitHub Release | [v2.8.6](https://github.com/Jian11323/Rolling-Subtitle/releases/tag/v2.8.6) |
+| Gitee Release | [v2.8.6](https://gitee.com/jian0786/Rolling-Subtitle/releases/tag/v2.8.6) |
 
 安装后程序名为 **地震情报实况栏**；英文安装目录仍为 `Rolling Subtitle`。
 
@@ -58,13 +58,13 @@
 
 修改后点击对应页面的 **保存**（也可用 **保存全部**）。多数选项保存后立即热重载；切换「非预警时显示」模式等少数项需重启，详见各章节。
 
-## 2.8.4 要点
+## 2.8.6 要点
 
-- 主源三选一：Fan Studio / WeJet / Jian Project（默认 Jian）
-- WeJet：WAuth 令牌首帧鉴权；CEA/CEA-PR 经国内站 `/ws/cea_all`（内置 App 鉴权）
-- Jian Project：含 KMA 韩国气象厅地震预警等子源
-- P2PQuake 地震情报与主源 JMA 情报互斥，避免重复
-- 副屏定位与 High DPI；性能模式为低 / 中 / 高 / 极致四档
+- 修复 Jian Project API 鉴权，适配新增部分数据源（邮件 `lk_` 换票 → 本地 `rt_` / 访问 `at_`）
+- 台风实况改走 Jian Project GET `/get/typhoon.php`（原 Fan Studio 台风接口已停运）
+- WeJet：CEA / CEA-PR 等随 `/ws/all` 推送，**无需二次 App 鉴权**；并适配新增部分数据
+- 辅助源 **OpenQuakeAPI** 更名为 **PancakesAPI**（`/api/v1/alert/ws/all`）
+- 修复字幕黑屏；修复不同性能模式下数据缺失与顺序错乱
 
 ## 相关链接
 

@@ -22,7 +22,7 @@
 # GitHub Wiki
 cd wiki
 git add .
-git commit -m "docs(wiki): 同步 2.8.4 使用说明书"
+git commit -m "docs(wiki): 同步 2.8.6 使用说明书"
 git push origin master
 
 # Gitee Wiki（另克隆 Rolling-Subtitle.wiki 到 wiki-gitee）
